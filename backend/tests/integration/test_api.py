@@ -28,35 +28,27 @@ def test_rates_rejects_wrong_api_key(client):
 
 
 def test_rates_returns_the_rate(client, auth_headers):
-    response = client.get(
-        RATES_URL, params={"base": "USD", "target": "ARS"}, headers=auth_headers
-    )
+    response = client.get(RATES_URL, params={"base": "USD", "target": "ARS"}, headers=auth_headers)
 
     assert response.status_code == 200
     assert response.json() == {"base": "USD", "target": "ARS", "rate": 1000.0}
 
 
 def test_rates_accepts_lowercase_codes(client, auth_headers):
-    response = client.get(
-        RATES_URL, params={"base": "usd", "target": "ars"}, headers=auth_headers
-    )
+    response = client.get(RATES_URL, params={"base": "usd", "target": "ars"}, headers=auth_headers)
 
     assert response.status_code == 200
     assert response.json()["base"] == "USD"
 
 
 def test_rates_unsupported_currency_returns_422(client, auth_headers):
-    response = client.get(
-        RATES_URL, params={"base": "USD", "target": "XYZ"}, headers=auth_headers
-    )
+    response = client.get(RATES_URL, params={"base": "USD", "target": "XYZ"}, headers=auth_headers)
 
     assert response.status_code == 422
 
 
 def test_rates_validates_code_length(client, auth_headers):
-    response = client.get(
-        RATES_URL, params={"base": "US", "target": "ARS"}, headers=auth_headers
-    )
+    response = client.get(RATES_URL, params={"base": "US", "target": "ARS"}, headers=auth_headers)
 
     assert response.status_code == 422
 

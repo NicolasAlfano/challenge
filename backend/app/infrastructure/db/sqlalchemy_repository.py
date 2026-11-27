@@ -24,9 +24,7 @@ class SqlAlchemyQueryRepository:
 
     def list_all(self) -> list[QueryRecord]:
         rows = self._session.scalars(
-            select(QueryRecordModel).order_by(
-                QueryRecordModel.queried_at, QueryRecordModel.id
-            )
+            select(QueryRecordModel).order_by(QueryRecordModel.queried_at, QueryRecordModel.id)
         ).all()
         return [
             QueryRecord(

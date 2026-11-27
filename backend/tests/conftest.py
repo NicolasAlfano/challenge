@@ -7,9 +7,9 @@ os.environ["APP_DATABASE_URL"] = "sqlite+pysqlite:///:memory:"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
-from app.config import Settings  # noqa: E402
 
 from app.api.v1.dependencies import get_repository  # noqa: E402
+from app.config import Settings  # noqa: E402
 from app.infrastructure.db import session as session_module  # noqa: E402
 from app.infrastructure.db.in_memory_repository import InMemoryQueryRepository  # noqa: E402
 from app.infrastructure.db.models import Base  # noqa: E402

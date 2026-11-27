@@ -28,6 +28,7 @@ dev = [
     "httpx>=0.28.1",
     "pytest>=9.2.0",
     "pytest-cov>=7.1.0",
+    "ruff>=0.17.6",
 ]
 
 [tool.pytest.ini_options]
@@ -36,3 +37,15 @@ pythonpath = ["."]
 
 [tool.coverage.run]
 source = ["app"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = ["alembic/versions"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI usa Depends(...) y Query(...) como valores por defecto: es su forma de trabajar.
+extend-immutable-calls = ["fastapi.Depends", "fastapi.Query", "fastapi.Security"]

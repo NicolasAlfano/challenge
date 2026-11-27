@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import create_engine
@@ -19,13 +19,11 @@ def repository():
 
 
 def _record(base: str, target: str, rate: float, when: datetime) -> QueryRecord:
-    return QueryRecord(
-        rate=ExchangeRate(base=base, target=target, rate=rate), queried_at=when
-    )
+    return QueryRecord(rate=ExchangeRate(base=base, target=target, rate=rate), queried_at=when)
 
 
 def test_save_and_list_roundtrip(repository):
-    when = datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc)
+    when = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
     repository.save(_record("USD", "ARS", 1000.0, when))
 
     [stored] = repository.list_all()
@@ -40,8 +38,8 @@ def test_save_and_list_roundtrip(repository):
 
 
 def test_list_all_is_ordered_by_date(repository):
-    late = datetime(2026, 1, 2, tzinfo=timezone.utc)
-    early = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    late = datetime(2026, 1, 2, tzinfo=UTC)
+    early = datetime(2026, 1, 1, tzinfo=UTC)
     repository.save(_record("EUR", "USD", 1.1, late))
     repository.save(_record("USD", "ARS", 1000.0, early))
 
@@ -49,7 +47,7 @@ def test_list_all_is_ordered_by_date(repository):
 
 
 def test_list_all_breaks_equal_date_ties_by_id(repository):
-    when = datetime(2026, 1, 1, tzinfo=timezone.utc)
+    when = datetime(2026, 1, 1, tzinfo=UTC)
     repository.save(_record("USD", "ARS", 1000.0, when))
     repository.save(_record("EUR", "USD", 1.1, when))
 

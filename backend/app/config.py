@@ -17,7 +17,7 @@ class Settings(BaseSettings):
         """Los proveedores entregan postgres:// o postgresql://; usamos psycopg 3."""
         for prefix in ("postgres://", "postgresql://"):
             if value.startswith(prefix):
-                return "postgresql+psycopg://" + value[len(prefix):]
+                return "postgresql+psycopg://" + value[len(prefix) :]
         return value
 
 

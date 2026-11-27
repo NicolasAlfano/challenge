@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from app.domain.models import ExchangeRate, QueryRecord
 from app.domain.ports import QueryRepository, RateProvider
@@ -11,9 +11,7 @@ class RateService:
 
     def get_rate(self, base: str, target: str) -> ExchangeRate:
         rate = self._provider.get_rate(base.upper(), target.upper())
-        self._repository.save(
-            QueryRecord(rate=rate, queried_at=datetime.now(timezone.utc))
-        )
+        self._repository.save(QueryRecord(rate=rate, queried_at=datetime.now(UTC)))
         return rate
 
     def history(self) -> list[QueryRecord]:

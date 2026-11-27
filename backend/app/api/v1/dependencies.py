@@ -19,9 +19,7 @@ def require_api_key(
     key: str | None = Security(api_key_header),
     settings: Settings = Depends(get_settings),
 ) -> None:
-    if key is None or not secrets.compare_digest(
-        key.encode(), settings.api_key.encode()
-    ):
+    if key is None or not secrets.compare_digest(key.encode(), settings.api_key.encode()):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid or missing API key",
