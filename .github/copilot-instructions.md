@@ -6,3 +6,6 @@
 - Endpoints bajo /api/v1; los privados requieren header X-API-Key.
 - Todo cambio de comportamiento lleva tests: unit (capa aislada) e integration (caja negra por HTTP).
 - Commits chicos con mensajes descriptivos (feat:, fix:, chore:, test:, docs:).
+- Backend: antes de terminar una tarea corré `uv run ruff check --fix .`, `uv run ruff format .` y `uv run pytest` desde `backend/`.
+- Frontend: corré `npm run lint` y `npm run format` desde `frontend/`.
+- No agregues dependencias sin explicar por qué hacen falta.

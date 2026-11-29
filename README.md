@@ -57,6 +57,13 @@ npm run dev
 
 Hay una colección de Postman en [`postman/`](postman/) y un Swagger interactivo en `/docs`.
 
+## Calidad de código
+
+- Backend: Ruff para lint y formato (`uv run ruff check .` y `uv run ruff format .`).
+- Frontend: ESLint y Prettier (`npm run lint`, `npm run format`).
+- `pre-commit` corre Ruff antes de cada commit y el CI repite los chequeos en cada push.
+- Dependabot propone actualizaciones semanales.
+
 ## Arquitectura
 
 Arquitectura hexagonal (puertos y adaptadores), siguiendo las ideas de
